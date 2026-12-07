@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70" role="img" aria-labelledby="title">
+<title id="title">Gbolagade Concept placeholder logo</title>
+<rect width="64" height="64" rx="16" fill="#0c3b2e"/>
+<path d="M45 22a17 17 0 1 0 1 21H32v-8h22v4a25 25 0 1 1-4-23z" fill="#fff"/>
+<path d="M42 18h13v7H42z" fill="#9a263d"/>
+<text x="78" y="31" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#0c3b2e">GBOLAGADE</text>
+<text x="79" y="52" font-family="Arial,sans-serif" font-size="13" letter-spacing="4" font-weight="700" fill="#9a263d">CONCEPT</text>
+</svg>
