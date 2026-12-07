@@ -47,10 +47,10 @@ if ('IntersectionObserver' in window) {
   sections.forEach(section => sectionObserver.observe(section));
 }
 
-// Contact form validation. Replace the email address below with your real business email.
-const CONTACT_EMAIL = 'belloabeebullahig@gmail.com';
+// Contact form validation and Formspree submission.
 const contactForm = document.querySelector('#contact-form');
 const formStatus = document.querySelector('#form-status');
+const submitButton = contactForm.querySelector('button[type="submit"]');
 
 function setFieldError(field, message) {
   const wrapper = field.closest('.form-row');
@@ -58,7 +58,7 @@ function setFieldError(field, message) {
   wrapper.querySelector('.error-message').textContent = message;
 }
 
-contactForm.addEventListener('submit', event => {
+contactForm.addEventListener('submit', async event => {
   event.preventDefault();
   formStatus.textContent = '';
   const name = contactForm.elements.name;
@@ -87,15 +87,28 @@ contactForm.addEventListener('submit', event => {
     return;
   }
 
-  if (CONTACT_EMAIL === 'belloabeebullahig@gmail.com') {
-    formStatus.textContent = 'Your details are valid. Update CONTACT_EMAIL in js/script.js with your business email to receive enquiries.';
-    return;
-  }
+  submitButton.disabled = true;
+  formStatus.textContent = 'Sending your enquiry...';
 
-  const subject = encodeURIComponent(`Website enquiry: ${service.value}`);
-  const body = encodeURIComponent(`Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nService: ${service.value}\n\nProject details:\n${message.value.trim()}`);
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-  formStatus.textContent = 'Your email app should open with your enquiry ready to send.';
+  try {
+    const response = await fetch(contactForm.action, {
+      method: contactForm.method,
+      body: new FormData(contactForm),
+      headers: { Accept: 'application/json' }
+    });
+
+    if (!response.ok) {
+      formStatus.textContent = `We couldn't send your enquiry (error ${response.status}). Please try again.`;
+      return;
+    }
+
+    contactForm.reset();
+    formStatus.textContent = 'Thanks! Your enquiry has been sent.';
+  } catch (error) {
+    formStatus.textContent = 'We could not connect to send your enquiry. Please check your connection and try again.';
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 // Keep the copyright year current.

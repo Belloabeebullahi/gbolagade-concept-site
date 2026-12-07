@@ -15,7 +15,7 @@ HOW TO PREVIEW
 IMPORTANT CUSTOMISATION
 1. Replace assets/gc-logo.svg with your actual logo (or update the logo image path in index.html).
 2. Replace the two portfolio images in assets/ with your preferred design samples, keeping the same filenames, or update their image paths in index.html.
-3. Open js/script.js and change CONTACT_EMAIL from your-email@example.com to your real business email. The form validates in the browser and then opens the visitor's email application to send the enquiry; it does not store submissions on a server.
+3. The contact form submits to Formspree using the endpoint configured in index.html. Set your notification email in your Formspree dashboard. The form uses js/script.js for validation and AJAX submission. Test from your published site or a local web server; opening index.html directly may prevent the browser from sending the request.
 4. Replace the social links currently set to # in index.html with your real Instagram, Facebook and TikTok profile URLs.
 5. Edit the location and contact details in the Contact section to your preferred business information.
 
